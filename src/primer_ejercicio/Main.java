@@ -1,0 +1,48 @@
+package primer_ejercicio;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+
+public class Main {
+    public static void main(String[] args) {
+        ProcessHandle procesoPadre = ProcessHandle.current();
+        mostrarInfo(procesoPadre);
+
+        String classpath = System.getProperty("java.class.path");
+        ProcessBuilder pb  = new ProcessBuilder("java", "-cp", classpath, "primer_ejercicio.Pid");
+
+        try {
+            Process hijo = pb.start();
+            ProcessHandle handleHijo = hijo.toHandle();
+            mostrarInfo(handleHijo);
+
+            try(BufferedReader br = new BufferedReader(new InputStreamReader(hijo.getInputStream()))){
+                String linea;
+                while((linea = br.readLine()) != null){
+                    System.out.println(linea);
+                }
+            }
+
+            int codigoSalida = hijo.waitFor();
+            System.out.println("\n[PADRE] Proceso hijo terminado con código: " + codigoSalida);
+        }catch (IOException e){
+            System.err.println("Error al lanzar proceso hijo: " + e.getMessage());
+        }catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            System.err.println("Espera interrumpida en el padre.");
+        }
+
+
+    }
+
+    private static void mostrarInfo(ProcessHandle proceso){
+        ProcessHandle.Info info = proceso.info();
+
+        System.out.println("PID: " + proceso.pid());
+        System.out.println("  Comando: " + info.command().orElse("No disponible"));
+        System.out.println("  Usuario: " + info.user().orElse("No disponible"));
+        System.out.println("  Inicio:  " + info.startInstant().map(Object::toString).orElse("No disponible"));
+
+    }
+}
