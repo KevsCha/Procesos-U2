@@ -24,7 +24,8 @@ public class Pid {
                     "powershell",
                     "-NoProfile",
                     "-Command",
-                    "Get-Process -Id " + id + " | Select-Object Id,ProcessName, StartTime,Path | Format-Table -AutoSize"
+                    "Get-Process -Id " + id +
+                    " | Select-Object Id,ProcessName, StartTime,Path | Format-Table -AutoSize"
             );
         } else {
             comando = List.of(

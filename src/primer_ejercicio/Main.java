@@ -10,11 +10,17 @@ public class Main {
         mostrarInfo(procesoPadre);
 
         String classpath = System.getProperty("java.class.path");
-        ProcessBuilder pb  = new ProcessBuilder("java", "-cp", classpath, "primer_ejercicio.Pid");
+
+
+        System.out.println("Aqui info del: " + classpath);
+        System.out.println("Aqui la clase: " + Main.class.getPackageName());
+        System.out.println("Aqui la clase: " + Pid.class.getName());
+
+        ProcessBuilder pb  = new ProcessBuilder("java", "-cp", classpath, Pid.class.getName());//Prepara el comando
 
         try {
-            Process hijo = pb.start();
-            ProcessHandle handleHijo = hijo.toHandle();
+            Process hijo = pb.start(); // Ejecuta un proceso y te da la referencia del proceso para controlarlo
+            ProcessHandle handleHijo = hijo.toHandle(); //para ver metadatos
             mostrarInfo(handleHijo);
 
             try(BufferedReader br = new BufferedReader(new InputStreamReader(hijo.getInputStream()))){
